@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Dimas Azis Basyarahil - Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 18px;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        /* Custom scroll active class for ScrollSpy */
+        .nav-link-active {
+            color: #0284c7 !important;
+            border-bottom: 2px solid #0284c7;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-primary-100">
+
+    <!-- Navigation Bar -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md border-b border-slate-200/80 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 transition-all duration-300" id="nav-container">
+                <!-- Logo / Name -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-xl font-bold text-primary-800 tracking-tight flex items-center gap-2">
+                        <i class="fa-solid fa-address-card text-primary-600"></i>
+                        <span>Dimas Azis</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu (ScrollSpy active) -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#home" class="nav-link px-3 py-2 text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors border-b-2 border-transparent">Beranda</a>
+                    <a href="#tentang" class="nav-link px-3 py-2 text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors border-b-2 border-transparent">Tentang Saya</a>
+                    <a href="#pengalaman" class="nav-link px-3 py-2 text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors border-b-2 border-transparent">Pengalaman</a>
+                    <a href="#pendidikan" class="nav-link px-3 py-2 text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors border-b-2 border-transparent">Pendidikan</a>
+                    <div class="pl-4">
+                        <a href="#kontak" class="px-4 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-lg transition-all duration-200 shadow-md shadow-primary-600/10 hover:shadow-lg hover:shadow-primary-600/20">Hubungi Saya</a>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-lg text-slate-500 hover:text-primary-600 hover:bg-slate-100 transition-all" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-1">
+            <a href="#home" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-600 transition-colors">Beranda</a>
+            <a href="#tentang" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-600 transition-colors">Tentang Saya</a>
+            <a href="#pengalaman" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-600 transition-colors">Pengalaman</a>
+            <a href="#pendidikan" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-600 transition-colors">Pendidikan</a>
+            <a href="#kontak" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white bg-primary-600 hover:bg-primary-700 transition-all text-center">Hubungi Saya</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden relative section-target">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary-50/50 via-transparent to-transparent -z-10"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                <!-- Hero Left text -->
+                <div class="flex-1 text-center md:text-left space-y-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 text-primary-700">
+                        <span class="w-1.5 h-1.5 bg-primary-600 rounded-full animate-ping"></span>
+                        Tersedia untuk Pekerjaan
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-none">
+                        Halo, Saya <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-800">Dimas Azis Basyarahil</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                        Seorang profesional yang jujur, disiplin, sopan, dan bertanggung jawab yang berlokasi di Malang. Memiliki kemampuan belajar dengan cepat dan siap berkontribusi penuh bagi tim Anda.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
+                        <a href="#kontak" class="w-full sm:w-auto px-6 py-3 text-center text-white bg-primary-600 hover:bg-primary-700 font-semibold rounded-xl transition-all shadow-lg shadow-primary-600/20 hover:shadow-primary-600/30">
+                            Hubungi Saya
+                        </a>
+                        <a href="#pengalaman" class="w-full sm:w-auto px-6 py-3 text-center text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 font-semibold rounded-xl transition-all">
+                            Lihat Pengalaman
+                        </a>
+                    </div>
+
+                    <!-- Quick Navigation Cards inside Beranda -->
+                    <div class="pt-6 border-t border-slate-200/80 mt-6">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 text-center md:text-left">Pintas Navigasi CV</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto md:mx-0">
+                            <a href="#tentang" class="flex items-center gap-2.5 p-3 rounded-xl bg-white hover:bg-primary-50 border border-slate-200 hover:border-primary-200 transition-all shadow-sm group">
+                                <div class="w-8 h-8 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                                    <i class="fa-solid fa-user-check text-xs"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-700 group-hover:text-primary-700 truncate">Profil Saya</span>
+                            </a>
+                            <a href="#pengalaman" class="flex items-center gap-2.5 p-3 rounded-xl bg-white hover:bg-primary-50 border border-slate-200 hover:border-primary-200 transition-all shadow-sm group">
+                                <div class="w-8 h-8 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                                    <i class="fa-solid fa-briefcase text-xs"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-700 group-hover:text-primary-700 truncate">Pengalaman</span>
+                            </a>
+                            <a href="#pendidikan" class="flex items-center gap-2.5 p-3 rounded-xl bg-white hover:bg-primary-50 border border-slate-200 hover:border-primary-200 transition-all shadow-sm group">
+                                <div class="w-8 h-8 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                                    <i class="fa-solid fa-graduation-cap text-xs"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-700 group-hover:text-primary-700 truncate">Pendidikan</span>
+                            </a>
+                            <a href="#kontak" class="flex items-center gap-2.5 p-3 rounded-xl bg-white hover:bg-primary-50 border border-slate-200 hover:border-primary-200 transition-all shadow-sm group">
+                                <div class="w-8 h-8 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                                    <i class="fa-solid fa-phone text-xs"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-700 group-hover:text-primary-700 truncate">Kontak</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hero Right: Profile Photo Container -->
+                <div class="flex-shrink-0 relative group">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-primary-600 to-indigo-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-2xl bg-white p-3 shadow-xl overflow-hidden flex items-center justify-center border border-slate-100">
+                        <!-- Custom high-quality placeholder representing a male profile silhouette -->
+                        <div class="w-full h-full bg-slate-100 rounded-xl flex flex-col items-center justify-center relative overflow-hidden text-slate-300">
+                            <svg class="w-40 h-40 mt-10" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                            <span class="absolute bottom-6 font-semibold text-slate-500 text-sm tracking-wide bg-white/90 backdrop-blur px-4 py-1.5 rounded-full border border-slate-200">Foto Profil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About and Personal Details -->
+    <section id="tentang" class="py-16 md:py-24 bg-white border-y border-slate-200 section-target">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Tentang Saya & Data Pribadi</h2>
+                <div class="mt-2 h-1 w-16 bg-primary-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600">
+                    Mengenal lebih dekat latar belakang pribadi, nilai-nilai, serta kualifikasi yang saya miliki berdasarkan file <span class="font-semibold text-slate-800">DOC-20231024-WA0001cvbaru (2)-2.pdf</span>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Personal Statement Card -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-slate-50 to-primary-50/40 p-8 rounded-2xl border border-slate-150">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-user-check text-primary-600"></i> Profil Ringkas
+                    </h3>
+                    <p class="text-slate-700 leading-relaxed mb-6">
+                        "Kemampuan utama saya adalah belajar dengan cepat. Saya adalah pribadi yang jujur, disiplin, berkomitmen penuh pada tanggung jawab, serta selalu mengedepankan kesopanan dalam bekerja dan berinteraksi."
+                    </p>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-800 text-sm tracking-wider uppercase">Lisensi Mengemudi:</h4>
+                        <div class="flex gap-3">
+                            <span class="inline-flex items-center gap-1.5 px-4 py-2 bg-white rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm shadow-sm">
+                                <i class="fa-solid fa-car text-primary-600"></i> SIM A
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-4 py-2 bg-white rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm shadow-sm">
+                                <i class="fa-solid fa-motorcycle text-primary-600"></i> SIM C
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Info Details Grid -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Info item 1 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-primary-200 transition-all shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                            <i class="fa-solid fa-signature text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Nama Lengkap</h4>
+                        <p class="mt-1 text-lg font-bold text-slate-900">Dimas Azis Basyarahil</p>
+                    </div>
+
+                    <!-- Info item 2 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-primary-200 transition-all shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                            <i class="fa-solid fa-cake-candles text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Tempat, Tanggal Lahir</h4>
+                        <p class="mt-1 text-lg font-bold text-slate-900">Malang, 31 Januari 2003</p>
+                    </div>
+
+                    <!-- Info item 3 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-primary-200 transition-all shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                            <i class="fa-solid fa-venus-mars text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Jenis Kelamin</h4>
+                        <p class="mt-1 text-lg font-bold text-slate-900">Laki-laki</p>
+                    </div>
+
+                    <!-- Info item 4 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-primary-200 transition-all shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                            <i class="fa-solid fa-mosque text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Agama</h4>
+                        <p class="mt-1 text-lg font-bold text-slate-900">Islam</p>
+                    </div>
+
+                    <!-- Info item 5 (Alamat) -->
+                    <div class="sm:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 hover:border-primary-200 transition-all shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                            <i class="fa-solid fa-map-location-dot text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Alamat</h4>
+                        <p class="mt-1 text-lg font-bold text-slate-900">Lemah nduwur, Sitirejo, Kec. Wagir, Malang, Jawa Timur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="pengalaman" class="py-16 md:py-24 bg-slate-50 section-target">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Pengalaman Kerja</h2>
+                <div class="mt-2 h-1 w-16 bg-primary-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600">
+                    Rekam jejak karier profesional saya di berbagai bidang operasional, layanan pelanggan, ritel, dan logistik.
+                </p>
+            </div>
+
+            <!-- Timeline Structure -->
+            <div class="relative timeline-line">
+                
+                <!-- Experience Item 1 (Yamaha Musik Malang) -->
+                <div class="mb-12 md:mb-16 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[18px] md:left-1/2 -translate-x-[9px] md:-translate-x-1/2 w-[18px] h-[18px] rounded-full border-4 border-white bg-primary-600 shadow-md z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right pl-10 md:pl-0">
+                        <span class="inline-block px-3 py-1 bg-primary-100 text-primary-800 text-xs font-bold rounded-full mb-2">1 Tahun</span>
+                        <h3 class="text-xl font-bold text-slate-900">Yamaha Musik Malang</h3>
+                        <p class="text-primary-600 font-semibold text-sm">Salesman, Driver Pickup, CS, Stock Opname, & Kasir</p>
+                    </div>
+                    
+                    <div class="hidden md:block w-4"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pl-12 pl-10 md:pt-0 pt-2">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Bertanggung jawab penuh atas penjualan (Salesman), pengantaran unit menggunakan kendaraan pickup, memberikan solusi kebutuhan pelanggan (CS), melakukan manajemen stok barang (Stock Opname), hingga bertindak sebagai Kasir dengan sistem <strong>Accurate</strong> selama 1 tahun.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 (Grab Car) -->
+                <div class="mb-12 md:mb-16 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[18px] md:left-1/2 -translate-x-[9px] md:-translate-x-1/2 w-[18px] h-[18px] rounded-full border-4 border-white bg-primary-600 shadow-md z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right pl-10 md:pl-0 md:order-1">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Mengoperasikan kendaraan roda empat pribadi sebagai driver mitra profesional Grab Car di wilayah pariwisata Bali selama 1 tahun. Mengutamakan kepuasan pelanggan, keselamatan berkendara, serta navigasi rute pariwisata yang presisi.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden md:block w-4"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pl-12 pl-10 md:pt-0 pt-2 md:order-2">
+                        <span class="inline-block px-3 py-1 bg-primary-100 text-primary-800 text-xs font-bold rounded-full mb-2">1 Tahun</span>
+                        <h3 class="text-xl font-bold text-slate-900">Grab Car (Mobil Pribadi)</h3>
+                        <p class="text-primary-600 font-semibold text-sm">Professional Driver (Bali Area)</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 (Mixue Dieng) -->
+                <div class="mb-12 md:mb-16 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[18px] md:left-1/2 -translate-x-[9px] md:-translate-x-1/2 w-[18px] h-[18px] rounded-full border-4 border-white bg-primary-600 shadow-md z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right pl-10 md:pl-0">
+                        <span class="inline-block px-3 py-1 bg-primary-100 text-primary-800 text-xs font-bold rounded-full mb-2">7 Bulan</span>
+                        <h3 class="text-xl font-bold text-slate-900">Mixue Dieng Malang</h3>
+                        <p class="text-primary-600 font-semibold text-sm">Kasir & Produksi</p>
+                    </div>
+                    
+                    <div class="hidden md:block w-4"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pl-12 pl-10 md:pt-0 pt-2">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Melayani transaksi penjualan tunai dan non-tunai secara cepat dan akurat, serta memproduksi produk minuman dan es krim berkualitas tinggi sesuai dengan standar kebersihan kerja yang ketat.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4 (Domino's Pizza) -->
+                <div class="mb-12 md:mb-16 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[18px] md:left-1/2 -translate-x-[9px] md:-translate-x-1/2 w-[18px] h-[18px] rounded-full border-4 border-white bg-primary-600 shadow-md z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right pl-10 md:pl-0 md:order-1">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Bertugas memastikan pengantaran pesanan makanan sampai di tangan pelanggan dengan kondisi prima dan tepat waktu, serta berkontribusi aktif membantu kelancaran persiapan bahan di bagian produksi dapur.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden md:block w-4"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pl-12 pl-10 md:pt-0 pt-2 md:order-2">
+                        <span class="inline-block px-3 py-1 bg-primary-100 text-primary-800 text-xs font-bold rounded-full mb-2">1 Tahun (Part Time)</span>
+                        <h3 class="text-xl font-bold text-slate-900">PT Pizza Domino's Sawojajar</h3>
+                        <p class="text-primary-600 font-semibold text-sm">Delivery Man & Produksi</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 5 (Resto EX.CO) -->
+                <div class="relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[18px] md:left-1/2 -translate-x-[9px] md:-translate-x-1/2 w-[18px] h-[18px] rounded-full border-4 border-white bg-primary-600 shadow-md z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right pl-10 md:pl-0">
+                        <span class="inline-block px-3 py-1 bg-primary-100 text-primary-800 text-xs font-bold rounded-full mb-2">6 Bulan</span>
+                        <h3 class="text-xl font-bold text-slate-900">Resto EX.CO & Food</h3>
+                        <p class="text-primary-600 font-semibold text-sm">Cook Helper (Seminyak, Bali)</p>
+                    </div>
+                    
+                    <div class="hidden md:block w-4"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pl-12 pl-10 md:pt-0 pt-2">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Membantu tim Chef utama dalam persiapan awal bahan-bahan hidangan (cutting, prepping, sorting), menjaga kebersihan menyeluruh area dapur, serta memastikan kelancaran alur produksi makanan di Bali.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="pendidikan" class="py-16 md:py-24 bg-white border-t border-slate-200 section-target">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Pendidikan</h2>
+                <div class="mt-2 h-1 w-16 bg-primary-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600">
+                    Riwayat jenjang pendidikan formal maupun kualifikasi akademis yang telah saya tempuh.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Education Item 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200/80 relative overflow-hidden group hover:border-primary-200 transition-all">
+                    <div class="absolute right-0 top-0 w-24 h-24 -mr-6 -mt-6 bg-primary-100 rounded-full opacity-30 group-hover:scale-110 transition-all duration-300"></div>
+                    <div class="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-primary-600 uppercase tracking-widest">Pendidikan Menengah Atas</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1">SMA Paket C (IPS)</h3>
+                    <p class="text-slate-500 text-sm mt-1">Selesai / Lulus</p>
+                    <p class="mt-4 text-slate-600 text-sm leading-relaxed">
+                        Lulus dari program pendidikan kesetaraan Paket C bidang Ilmu Pengetahuan Sosial (IPS) sebagai bekal pemahaman analisis sosial dan ekonomi dasar.
+                    </p>
+                </div>
+
+                <!-- Education Item 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200/80 relative overflow-hidden group hover:border-primary-200 transition-all">
+                    <div class="absolute right-0 top-0 w-24 h-24 -mr-6 -mt-6 bg-primary-100 rounded-full opacity-30 group-hover:scale-110 transition-all duration-300"></div>
+                    <div class="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-6">
+                        <i class="fa-solid fa-university text-xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-primary-600 uppercase tracking-widest">Pendidikan Tinggi</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1">Kuliah K2 (Kelas Karyawan)</h3>
+                    <p class="text-slate-500 text-sm mt-1">Sedang Berjalan (Active Student)</p>
+                    <p class="mt-4 text-slate-600 text-sm leading-relaxed">
+                        Saat ini aktif berkuliah pada program Kelas Karyawan, membuktikan dedikasi tinggi saya untuk membagi waktu antara peningkatan keilmuan akademis dan karier profesional.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200 section-target">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Hubungi Saya</h2>
+                <div class="mt-2 h-1 w-16 bg-primary-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600">
+                    Tertarik dengan profil saya? Jangan ragu untuk mendiskusikan peluang kerja sama yang berharga.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch max-w-5xl mx-auto">
+                <!-- Contact Channels Card -->
+                <div class="lg:col-span-5 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Informasi Kontak</h3>
+                        <p class="text-slate-600 text-sm mb-8">Pilih cara ternyaman untuk langsung berdiskusi dengan saya.</p>
+                        
+                        <div class="space-y-6">
+                            <!-- Phone / WhatsApp -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center text-green-600 flex-shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-semibold text-slate-400 uppercase">Telepon / WhatsApp</h4>
+                                    <p class="text-slate-800 font-bold">082139217185</p>
+                                    <a href="https://wa.me/6282139217185" target="_blank" class="text-xs text-primary-600 hover:text-primary-700 font-semibold mt-0.5 inline-block">Kirim Pesan WhatsApp &rarr;</a>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center text-primary-600 flex-shrink-0">
+                                    <i class="fa-regular fa-envelope text-lg"></i>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="text-xs font-semibold text-slate-400 uppercase">Email</h4>
+                                    <p id="email-text" class="text-slate-800 font-bold break-all">Dimasazizbasyarahil@gmail.com</p>
+                                    <button onclick="copyEmailToClipboard()" class="text-xs text-primary-600 hover:text-primary-700 font-semibold mt-0.5 flex items-center gap-1 focus:outline-none">
+                                        <i class="fa-regular fa-copy"></i> Salin Email ke Clipboard
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 flex-shrink-0">
+                                    <i class="fa-solid fa-location-dot text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-semibold text-slate-400 uppercase">Lokasi Asal</h4>
+                                    <p class="text-slate-800 font-bold">Malang, Jawa Timur</p>
+                                    <p class="text-xs text-slate-500">Kec. Wagir, Sitirejo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Toast Notification for Copy action (No alert used) -->
+                    <div id="copy-toast" class="hidden mt-6 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold p-3 rounded-xl flex items-center gap-2 animate-bounce">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                        <span>Email berhasil disalin ke clipboard!</span>
+                    </div>
+                </div>
+
+                <!-- Contact Message Form (Mock, sends to WhatsApp) -->
+                <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Kirim Pesan Cepat</h3>
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Nama Anda</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all text-sm outline-none" placeholder="Masukkan nama Anda">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Instansi / Perusahaan</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all text-sm outline-none" placeholder="Opsional">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Alamat Email</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all text-sm outline-none" placeholder="nama@perusahaan.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Pesan Anda</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all text-sm outline-none resize-none" placeholder="Tulis isi pesan Anda atau penawaran kerja sama di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-primary-600/10 hover:shadow-primary-600/20 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i> Kirim Pesan via WhatsApp
+                        </button>
+                    </form>
+
+                    <!-- Form feedback message container -->
+                    <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl text-xs font-semibold"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-white py-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-800 pb-8">
+                <div>
+                    <span class="text-xl font-bold tracking-tight text-white flex items-center gap-2 justify-center md:justify-start">
+                        <i class="fa-solid fa-address-card text-primary-400"></i>
+                        <span>Dimas Azis Basyarahil</span>
+                    </span>
+                    <p class="text-slate-400 text-sm mt-1">Situs Portofolio & CV Landing Page Resmi.</p>
+                </div>
+                <!-- Navigation shortcuts -->
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#home" class="text-sm text-slate-400 hover:text-white transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm text-slate-400 hover:text-white transition-colors">Tentang</a>
+                    <a href="#pengalaman" class="text-sm text-slate-400 hover:text-white transition-colors">Pengalaman</a>
+                    <a href="#pendidikan" class="text-sm text-slate-400 hover:text-white transition-colors">Pendidikan</a>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-slate-500">
+                <p>&copy; 2026 Dimas Azis Basyarahil. Seluruh hak cipta dilindungi.</p>
+                <div class="flex gap-4">
+                    <span>Dibuat dengan <i class="fa-solid fa-heart text-red-500"></i> di Malang</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Logic for Responsiveness & Navigation Interactions -->
+    <script>
+        // Toggle mobile navigation menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            
+            if (isExpanded) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Function to close mobile menu on selection
+        function toggleMenu() {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('fa-xmark');
+            menuIcon.classList.add('fa-bars');
+            mobileMenuButton.setAttribute('aria-expanded', 'false');
+        }
+
+        // Active State Navigation (ScrollSpy) & Header Shrink logic
+        const mainNav = document.getElementById('main-nav');
+        const navContainer = document.getElementById('nav-container');
+        const sections = document.querySelectorAll('.section-target');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            // Shrink header when scroll is greater than 50
+            if (window.scrollY > 50) {
+                mainNav.classList.add('shadow-md', 'bg-white/95');
+                navContainer.classList.remove('md:h-20');
+                navContainer.classList.add('md:h-16');
+            } else {
+                mainNav.classList.remove('shadow-md', 'bg-white/95');
+                navContainer.classList.remove('md:h-16');
+                navContainer.classList.add('md:h-20');
+            }
+
+            // Highlighting navigation links dynamically based on scroll position
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 120)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-link-active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('nav-link-active');
+                }
+            });
+        });
+
+        // Copy Email logic using fallback element due to potential clipboard constraints in previews
+        function copyEmailToClipboard() {
+            const emailText = document.getElementById('email-text').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('hidden');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error('Gagal menyalin email', err);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        // Parse Contact Form and Redirect to WhatsApp Chat
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const inputs = event.target.querySelectorAll('input, textarea');
+            const feedback = document.getElementById('form-feedback');
+            
+            const name = inputs[0].value;
+            const company = inputs[1].value || 'Personal';
+            const email = inputs[2].value;
+            const message = inputs[3].value;
+
+            // Template text message for WA
+            const textWhatsApp = `Halo Dimas, saya ${name} dari ${company} (${email}). %0A%0A${message}`;
+            const waLink = `https://wa.me/6282139217185?text=${textWhatsApp}`;
+            
+            feedback.className = "mt-4 p-4 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+            feedback.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-1"></i> Menghubungkan ke WhatsApp...`;
+            feedback.classList.remove('hidden');
+
+            setTimeout(() => {
+                window.open(waLink, '_blank');
+                feedback.innerHTML = `<i class="fa-solid fa-check-double mr-1"></i> Berhasil diarahkan ke WhatsApp. Terima kasih banyak!`;
+                event.target.reset();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
